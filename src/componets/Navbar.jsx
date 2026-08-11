@@ -1,63 +1,47 @@
-export default function Navbar() {
+import logo from '../assets/images/logo.png'
+import { NavLink } from 'react-router-dom'
+const Navbar = () => {
+  const linkClass = ({isActive})=> { 
+   return isActive?'bg-black text-white hover:bg-gray-900 hover:text-white rounded-md px-3 py-2'
+      : 'text-white hover:bg-gray-900 hover:text-white rounded-md px-3 py-2';
 
-    const navLinks = [
-        
-        { title: "Overview", path: "/" },
-        { title: "Jobs", path: "/jobs" },
-        { title: "Applications", path: "/applications" },
-        { title: "Settings", path: "/settings" },
-      
-    ];
-    const navbar = navLinks.map((n) => {
-        return (<a  key ={n.title}
-        href={n.path} >
-            {n.title}
-        </a>
-        );
-    });
+  }
+  return (
+    <nav className="bg-indigo-700 border-b border-indigo-500">
+      <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+        <div className="flex h-20 items-center justify-between">
+          <div className="flex flex-1 items-center justify-center md:items-stretch md:justify-start">
+            <NavLink className="flex flex-shrink-0 items-center mr-4" href="/index.hmtl">
+              <img className="h-10 w-auto" src={logo} alt="React Jobs" />
+              <span className="hidden md:block text-white text-2xl font-bold ml-2">
+                React Jobs
+              </span>
+            </NavLink>
+            <div className="md:ml-auto">
+              <div className="flex space-x-2">
+                <NavLink
+                  to="/home"
+                  className={linkClass}>Home
+                </NavLink>
 
-    return (
-        <nav className="w-full bg-white">
-            <div className="max-w-7xl mx-auto px-10">
-                <div className="flex items-center justify-between h-20">
-                    {/* Logo */}
-                    <span className="text-2xl font-extrabold tracking-tight text-slate-900">
-                        wellfound<span className="text-rose-500">:</span>
-                    </span>
-
-                    {/* links */}
-                    <div className="flex items-center gap-10">
-                        {navbar}
-                    </div>
-
-
-                    {/* /* Links
-                    <div className="flex items-center gap-10">
-                        <a href="#overview" className="text-[15px] text-slate-800">Overview</a>
-                        <a href="#jobs" className="text-[15px] text-slate-800">Jobs</a>
-                        <a href="#featured" className="text-[15px] text-slate-800">Featured</a>
-                        <a href="#remote" className="text-[15px] text-slate-800">Remote</a>
-                        <a href="#companies" className="text-[15px] text-slate-800">For companies</a>
-
-                    </div> }*/ }
-
-                    {/* Actions */}
-                    <div className="flex items-center gap-3">
-                        <a
-                            href="#login"
-                            className="text-[15px] font-medium text-slate-900 border border-slate-300 rounded-full px-5 py-2"
-                        >
-                            Log In
-                        </a>
-                        <a
-                            href="#signup"
-                            className="text-[15px] font-medium bg-slate-900 text-white rounded-full px-5 py-2"
-                        >
-                            Sign Up
-                        </a>
-                    </div>
-                </div>
+                <NavLink
+                  to="/jobs"
+                  className={linkClass}
+                >
+                  Jobs
+                </NavLink>
+                <NavLink
+                  to="/add-job"
+                  className={linkClass}
+                >
+                  Add Job
+                </NavLink>
+              </div>
             </div>
-        </nav>
-    );
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
 }
+export default Navbar;
